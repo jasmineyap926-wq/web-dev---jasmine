@@ -1,0 +1,262 @@
+body {
+    background: url(images/banner.jpg);
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.menu {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu span {
+    background-color: #333;
+    height: 4px;
+    border-radius: 2px;
+}
+
+input[type="checkbox"] {
+    display: none;
+}
+
+.sidebar {
+    height: 100%;
+    width: 205px;
+    position: fixed;
+    left: -250px;
+    background-color: #222;
+    padding-top: 60px;
+    transition: left 0.2s ease;
+    z-index: 1000;
+    font-family: Georgia, serif;
+    opacity: 0.8;
+}
+
+#menu-toggle:checked ~ .sidebar{
+    left: 0;
+}
+
+.sidebar a,
+.sidebar label.dropdown-btn {
+    padding: 15px 20px;
+    text-decoration: none;
+    color: white;
+    display: block;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.sidebar a:hover,
+.sidebar label.dropdown-btn:hover {
+    background-color: #696868;
+}
+
+.sidebar-close {
+    position: absolute;
+    top: 0;
+    margin-left: -7px;
+    width: 100%;
+    height: 785px;
+    display: none;
+    z-index: 999;
+}
+
+#menu-toggle:checked ~ .sidebar-close {
+    display: block;
+}
+
+.dropdown {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease;
+}
+
+#dropdown-toggle:checked ~ .dropdown{
+    max-height:500px;
+}
+
+.dropdown a {
+    font-size: 14px;
+    padding-left: 40px;
+    color: white;
+}
+
+.dropdown a:hover {
+    color: #fffcfc;
+}
+
+.banner-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+.discover-button {
+    display: inline-block;
+    margin-top: 340px;
+    margin-right: -5px;
+    padding: 12px 25px;
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+    z-index: 10;
+}
+
+.discover-button:hover {
+    background-color: #555;
+}
+
+.social-icons {
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    z-index: 10000;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: black;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.social-icons img {
+    width: 25px;
+    height: 25px;
+}
+
+.website-note {
+    position: absolute;
+    bottom: -10px;
+    right: 10px;
+    background: rgba(12, 4, 4, 0.141);
+    color: white;
+    padding: 5px 10px;
+    font-size: 1rem;
+    font-style: italic;
+    border-radius: 6px;
+}
+
+.music-notes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.note1, .note2,.note3, .note4, .note5, .note6{
+  position: absolute;
+  color: rgba(84, 83, 83, 0.334);
+  position: absolute;
+  animation: bounceUpDown ease-in-out infinite;
+}
+.note1 {
+  top: -6%;
+  left: 32%;
+  font-size: 95px;
+  transform: translateX(-50%);
+  animation-duration: 2s;
+}
+.note2 {
+  top: -6%;
+  right: 30%;
+  font-size: 95px;
+  transform: translateY(-50%);
+  animation-duration: 2.5s;
+}
+.note3 {
+  top: 25%;
+  left: 13%;
+  font-size: 120px;
+  transform: translateY(-50%);
+  animation-duration: 2s;
+}
+.note4 {
+  font-size: 120px;
+  top: 25%;
+  right: 13%;
+  transform: translateY(-50%);
+  animation-duration: 2s;
+}
+.note5 {
+  font-size: 105px;
+  bottom: -6%;
+  left: 30%;
+  transform: translateY(-50%);
+  animation-duration: 2.5s;
+}
+.note6 {
+  font-size: 105px;
+  bottom: -6%;
+  right: 30%;
+  transform: translateY(-50%);
+  animation-duration: 2.5s;
+}
+.note1 a, .note2 a, .note3 a, .note4 a, .note5 a, .note6 a{
+   text-decoration: none;
+   opacity: 0.6;
+}
+
+@keyframes bounceUpDown {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-30px);
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 600px) {
+    .discover-button {
+        margin-top: 250px;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        top: auto;
+        bottom: 50px;
+    }
+
+    .note1, .note2, .note3, .note4, .note5, .note6{
+        font-size: 60px;
+    }
+
+    .sidebar {
+        width: 80%;
+    }
+
+    .website-note {
+        font-size: 0.8rem;
+    }
+
+    .social-icons p {
+        font-size: 0.8rem;
+    }
+}

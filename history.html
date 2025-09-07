@@ -1,0 +1,303 @@
+<!DOCTYPE html> 
+<html>
+<head>
+    <title>About</title>
+    <link rel="stylesheet" type="text/css" href="history.css">
+    <style>
+        .menu {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu span {
+            background-color: #333;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        input[type="checkbox"] {
+            display: none;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 205px;
+            position: fixed;
+            left: -250px;
+            background-color: #222;
+            padding-top: 60px;
+            transition: left 0.2s ease;
+            z-index: 1000;
+            font-family: Georgia, serif;
+            opacity: 0.8;
+        }
+        #menu-toggle:checked ~ .sidebar{
+            left: 0;
+        }
+        .sidebar a,
+        .sidebar label.dropdown-btn {
+            padding: 15px 20px;
+            text-decoration: none;
+            color: white;
+            display: block;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .sidebar a:hover,
+        .sidebar label.dropdown-btn:hover {
+            background-color: #696868;
+        }
+        .sidebar-close {
+            position: absolute;
+            top: 0;
+            margin-left: -7px;
+            width: 100%;
+            height: 785px;
+            display: none;
+            z-index: 999;
+        }
+        #menu-toggle:checked ~ .sidebar-close {
+            display: block;
+        }
+        .dropdown {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s ease;
+        }
+        #dropdown-toggle:checked ~ .dropdown{
+            max-height: 500px;
+        }
+        .dropdown a {
+            font-size: 14px;
+            padding-left: 40px;
+            color: white;
+        }
+        .dropdown a:hover {
+            color: #fffcfc;
+        }
+        .social-icons {
+            position: absolute;
+            bottom: -400px;
+            width: 100%;
+            display: flex;
+            justify-content: left;
+            margin-left: 20px;
+            margin-bottom: 20px;
+            gap: 20px;
+            flex-wrap: wrap;
+            z-index: 10000;
+        }
+
+        .social-icons a {
+            display: flex;
+            gap: 6px;
+            color: black;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .social-icons img {
+            width: 25px;
+            height: 25px;
+        }
+
+        .website-note {
+            position: absolute;
+            bottom: -400px;
+            right: 10px;
+            background: rgba(12, 4, 4, 0.141);
+            color: white;
+            padding: 5px 10px;
+            font-size: 1.1rem;
+            font-style: italic;
+            border-radius: 6px;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            color: white;
+            height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0
+        }
+        .slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: fade 22.5s infinite;
+        }
+        .slide:nth-child(1) { animation-delay: 0.01s; }
+        .slide:nth-child(2) { animation-delay: 2.5s; }
+        .slide:nth-child(3) { animation-delay: 5s; }
+        .slide:nth-child(4) { animation-delay: 7.5s; }
+        .slide:nth-child(5) { animation-delay: 10s; }
+        .slide:nth-child(6) { animation-delay: 12.5s; }
+        .slide:nth-child(7) { animation-delay: 15s; }
+        .slide:nth-child(8) { animation-delay: 17.5s; }
+        .slide:nth-child(9) { animation-delay: 20s; }
+
+        @keyframes fade {
+            0% { opacity: 0; }
+            5% { opacity: 1; }
+            25% { opacity: 1; }
+            30% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.721);
+            z-index: -1;
+        }
+        .content {
+            position: relative;
+            padding: 50px 20px;
+            color: white;
+            max-width: 800px;
+            margin-left: 20%;
+            align-items: center;
+        }
+        .content p {
+            font-size: 1.5rem;
+            text-align: justify;
+            max-width: 900px;
+            width: 900px;
+            font-style: normal;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 80px;
+            margin-left: 13%;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInText 1.5s forwards;
+        }
+
+        .fade-in:nth-of-type(1) { animation-delay: 1s; }
+        .fade-in:nth-of-type(2) { animation-delay: 2s; }
+        .fade-in:nth-of-type(3) { animation-delay: 3s; }
+       
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<input type="checkbox" id="menu-toggle">
+<label class="menu" for="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+</label>
+
+<nav class="sidebar">
+    <a href="index.html">Home</a>
+    <a href="history.html">History</a>
+    <a href="contact.html">Contact</a>
+
+    <input type="checkbox" id="dropdown-toggle">
+    <label class="dropdown-btn" for="dropdown-toggle" id="instruments">Instruments ▾</label>
+    <div class="dropdown">
+        <a href="pianos.html">Pianos</a>
+        <a href="keyboard.html">Keyboard Instruments</a>
+        <a href="drums.html">Drums</a>
+        <a href="string.html">String Instruments</a>
+        <a href="brass.html">Brass & Woodwinds</a>
+        <a href="guitars.html">Guitars, Basses & Amps</a>
+    </div>
+</nav>
+
+<label for="menu-toggle" class="sidebar-close"></label>
+
+    <div class="slideshow">
+        <div class="slide" style="background-image: url('images/piano.jpg');"></div>
+        <div class="slide" style="background-image: url('images/keyboard.jpg');"></div>
+        <div class="slide" style="background-image: url('images/drums.jpg');"></div>
+        <div class="slide" style="background-image: url('images/marching.jpg');"></div>
+        <div class="slide" style="background-image: url('images/string.jpg');"></div>
+        <div class="slide" style="background-image: url('images/brass.jpg');"></div>
+        <div class="slide" style="background-image: url('images/bass.jpg');"></div>
+        <div class="slide" style="background-image: url('images/guitars.jpg');"></div>
+        <div class="slide" style="background-image: url('images/percussion.jpg');"></div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="content">
+        <h1>History of the Instruments</h1>
+        <p class="fade-in">The history of musical instruments reflects humanity’s creativity, culture, and constant search for expression. 
+                           The earliest instruments, dating back to prehistoric times, were made from natural materials such as stones, sticks, and animal 
+                           bones. Archaeological evidence, including a 40,000-year-old bone flute found in Germany, shows that early humans used music for 
+                           rituals, communication, and social bonding. As civilizations developed, instruments became more sophisticated and were closely 
+                           tied to culture and religion. In ancient Mesopotamia and Egypt, harps, lyres, and flutes accompanied ceremonies, while in China, 
+                           instruments like the guqin and bronze bells symbolized harmony and order. The Greeks and Romans, on the other hand, used the lyre, 
+                           aulos, and early trumpets in theater, military, and social gatherings.</p>
+        <p class="fade-in">During the Medieval era, instruments became integral in both churches and communities, with organs, bagpipes, and lutes becoming 
+                           widespread. The Renaissance further advanced instrument-making, giving rise to viols, recorders, and harpsichords, as music expanded 
+                           beyond the church into courts and social entertainment. By the Baroque era, instruments such as violins, oboes, trumpets, and harpsichords 
+                           were perfected, forming the foundation of the orchestra. The Classical and Romantic periods later introduced the piano as the dominant keyboard 
+                           instrument and expanded orchestras to include a wider range of strings, brass, woodwinds, and percussion. This period emphasized emotion and 
+                           technical mastery, with instrument makers like Stradivari creating some of the finest violins still admired today.</p>
+        <p class="fade-in">The 20th century brought a new wave of innovation with the invention of electronic instruments such as synthesizers, electric guitars, and drum 
+                           machines. Technology further transformed music through microphones, amplifiers, and recording devices, while globalization allowed instruments from 
+                           different cultures to influence one another, blending traditions in new ways. Today, music thrives on the balance of traditional acoustic instruments 
+                           and modern electronic ones, proving that musical instruments not only preserve the past but also continue to evolve with human society.</p>
+        </div>
+
+        <div class="social-icons">
+        <a href="https://www.facebook.com/jsmn.jve"><img src="images/fb.png" alt=""></a>
+        <a href="https://www.instagram.com/jsmn.jve?igsh=MTZ2M3gyOXhjcWpnaQ=="><img src="images/ig.png" alt=""></a>
+        <a href="https://www.tiktok.com/@absurjdksn?_t=ZS-8yjit3nilXz&_r=1"><img src="images/tiktok.png" alt=""></a>
+    </div>
+
+    <div class="banner-container"> 
+    <p class="website-note">This website is for project purposes only</p>
+
+</body>
+</html>
+
+<script>
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const dropdownToggle = document.getElementById('dropdown-toggle');
+
+  menuToggle.addEventListener('change', function () {
+    if (!this.checked) {
+      dropdownToggle.checked = false;
+    }
+  });
+
+  
+</script>
+
+</body>
+</html>

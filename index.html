@@ -1,0 +1,70 @@
+<!DOCTYPE html> 
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behind the Music</title>
+    <link rel="stylesheet" type="text/css" href="index.css">
+</head>
+<body>
+
+<input type="checkbox" id="menu-toggle">
+<label class="menu" for="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+</label>
+
+<nav class="sidebar">
+    <a href="index.html">Home</a>
+    <a href="history.html">History</a>
+    <a href="contact.html">Contact</a>
+
+    <input type="checkbox" id="dropdown-toggle">
+    <label class="dropdown-btn" for="dropdown-toggle" id="instruments">Instruments ▾</label>
+    <div class="dropdown">
+        <a href="pianos.html">Pianos</a>
+        <a href="keyboard.html">Keyboard Instruments</a>
+        <a href="drums.html">Drums</a>
+        <a href="string.html">String Instruments</a>
+        <a href="brass.html">Brass & Woodwinds</a>
+        <a href="guitars.html">Guitars, Basses & Amps</a>
+    </div>
+</nav>
+
+<label for="menu-toggle" class="sidebar-close"></label>
+
+    <div class="banner-container"> 
+    <p class="website-note">This website is for project purposes only</p>
+    
+    <a href="history.html" class="discover-button">DISCOVER MORE</a>
+
+    <div class="music-notes">
+      <p class="note1"><a href="pianos.html">🎹</a></p>
+      <p class="note2"><a href="keyboard.html">🎼</a></p>
+      <p class="note3"><a href="brass.html">🎷</a></p>
+      <p class="note4"><a href="drums.html">🥁</a></p>
+      <p class="note5"><a href="guitars.html">🎸</a></p>
+      <p class="note6"><a href="string.html">🎻</a></p>
+    </div>
+
+    <div class="social-icons">
+        <a href="https://www.facebook.com/jsmn.jve"><img src="images/fb.png" alt=""></a>
+        <a href="https://www.instagram.com/jsmn.jve?igsh=MTZ2M3gyOXhjcWpnaQ=="><img src="images/ig.png" alt=""></a>
+        <a href="https://www.tiktok.com/@absurjdksn?_t=ZS-8yjit3nilXz&_r=1"><img src="images/tiktok.png" alt=""></a>
+    </div>
+</div>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const dropdownToggle = document.getElementById('dropdown-toggle');
+
+  menuToggle.addEventListener('change', function () {
+    if (!this.checked) {
+      dropdownToggle.checked = false;
+    }
+  });
+</script>
+
+</body>
+</html>
+

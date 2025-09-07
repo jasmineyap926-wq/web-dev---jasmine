@@ -1,0 +1,453 @@
+<!DOCTYPE html> 
+<html>
+<head>
+    <title>Brass & Woodwinds</title>
+    <link rel="stylesheet" type="text/css" href="index.css">
+    <style>
+      .menu {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu span {
+            background-color: #333;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        input[type="checkbox"] {
+            display: none;
+        }
+
+/*        .sidebar {
+            height: 100vh;
+            width: 205px;
+            position: fixed;
+            left: -250px;
+            background-color: #222;
+            padding-top: 60px;
+            transition: left 0.2s ease;
+            z-index: 1000;
+            font-family: Georgia, serif;
+            opacity: 0.8;
+            overflow-y: auto;
+        }
+*/
+
+           .sidebar {
+            height: 100vh;
+            width: 205px;
+            position: fixed;
+            top: 0;              /* make sure it starts at top edge */
+            left: -250px;
+            background-color: #222;
+            padding-top: 60px;   /* keep same spacing for links as in index.html */
+            transition: left 0.2s ease;
+            z-index: 1000;
+            font-family: Georgia, serif;
+            opacity: 0.8;
+            overflow-y: auto;
+}
+
+/* NEW MODAL CODE */
+.modal {
+  display: none;  /* modal hidden at first load */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+/* END OF NEW MODAL CODE */
+
+        #menu-toggle:checked ~ .sidebar{
+            left: 0;
+        }
+        .sidebar a,
+        .sidebar label.dropdown-btn {
+            padding: 15px 20px;
+            text-decoration: none;
+            color: white;
+            display: block;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .sidebar a:hover,
+        .sidebar label.dropdown-btn:hover {
+            background-color: #696868;
+        }
+        .sidebar-close {
+            position: absolute;
+            top: 0;
+            margin-left: -7px;
+            width: 100%;
+            height: 100vh;
+            display: none;
+            z-index: 999;
+        }
+        #menu-toggle:checked ~ .sidebar-close {
+            display: block;
+        }
+        .dropdown {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s ease;
+        }
+        #dropdown-toggle:checked ~ .dropdown{
+            max-height: 500px;
+        }
+        .dropdown a {
+            font-size: 14px;
+            padding-left: 40px;
+            color: white;
+        }
+        .dropdown a:hover {
+            color: #fffcfc;
+        }
+       body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: white;
+        color: #333;
+    }
+
+    .social-icons {
+            position: absolute;
+            bottom: -1410px;
+            width: 100%;
+            display: flex;
+            justify-content: left;
+            margin-left: 20px;
+            margin-bottom: 20px;
+            gap: 20px;
+            flex-wrap: wrap;
+            z-index: 999;
+        }
+
+        .social-icons a {
+            display: flex;
+            gap: 6px;
+            color: black;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .social-icons img {
+            width: 25px;
+            height: 25px;
+        }
+
+        .website-note {
+            position: absolute;
+            bottom: -1410px;
+            right: 10px;
+            background: rgba(12, 4, 4, 0.141);
+            color: rgba(30, 30, 30, 0.444);
+            padding: 5px 10px;
+            font-size: 1.1rem;
+            font-style: italic;
+            border-radius: 6px;
+        }
+
+    h1{
+        text-align: center;
+        margin-top: 100px;
+        font-size: 2.5rem;
+    }
+
+    .category {
+        padding: 90px 20px;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .card {
+        background: #f8f8f8;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-decoration: none;
+        color: #333;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        font-size: 0.95rem;
+        color: #555;
+        line-height: 1.4;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .card img, .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background-color: #eee;
+    display: block;
+}
+
+/* Beginning of Additional Code from ChatGPT */
+/* Close button */
+    .close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: #333;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 2100;
+}
+
+.close:hover {
+  color: red;
+}
+
+
+
+ .modal-content {
+  position: relative;       /* ensure close button is placed correctly */ 
+  background: #fff;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 10px;
+  border-radius: 12px;
+  max-width: 1000px;
+  width: 100%;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.modal-body img {
+  display: block;
+  max-width: 100%;   /* prevents overflowing on smaller screens */
+  max-height: 80vh;  /* keeps it inside the viewport height */
+  height: auto;      /* preserves aspect ratio */
+  width: auto;       /* lets it stay at original width */
+  margin: 0 auto;    /* centers horizontally */
+}
+/* End of Additional Code from ChatGPT */
+
+      </style>
+</head>
+<body>
+
+<input type="checkbox" id="menu-toggle">
+<label class="menu" for="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+</label>
+
+<nav class="sidebar">
+    <a href="index.html">Home</a>
+    <a href="history.html">History</a>
+    <a href="contact.html">Contact</a>
+
+    <input type="checkbox" id="dropdown-toggle">
+    <label class="dropdown-btn" for="dropdown-toggle" id="instruments">Instruments ▾</label>
+    <div class="dropdown">
+        <a href="pianos.html">Pianos</a>
+        <a href="keyboard.html">Keyboard Instruments</a>
+        <a href="drums.html">Drums</a>
+        <a href="string.html">String Instruments</a>
+        <a href="brass.html">Brass & Woodwinds</a>
+        <a href="guitars.html">Guitars, Basses & Amps</a>
+    </div>
+</nav>
+
+<label for="menu-toggle" class="sidebar-close"></label>
+
+<h1>Types of Brass & Woodwinds</h1>
+
+<!-- Beginning of ADDITIONAL CODE from ChatGPT -->
+<!-- Modal (hidden by default) -->
+<div id="imageModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <img id="modalImage" src="" alt="">
+    <div class="modal-description" id="modalDesc"></div>
+  </div>
+</div>
+<!-- End of ADDITIONAL CODE from ChatGPT -->
+
+
+<!-- Acoustic -->
+<div class="category">
+    <div class="cards">
+        <a href="" class="card">
+    <img src="images/flute.avif" class="card-img">
+    <h3>Flutes</h3>
+    <p>Elegant woodwinds with a clear, airy tone, widely used in classical, orchestral, and modern music.</p>
+</a>
+        <a href="" class="card">
+        <img src="images/piccolos.jpg" class="card-img">
+            <h3>Piccolos</h3>
+            <p>Small and high-pitched woodwinds that produce bright, piercing tones, often adding brilliance to orchestral works and marches.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/clarinets.jpg" class="card-img">
+            <h3>Clarinets</h3>
+            <p>Versatile woodwinds with a warm, rich sound, common in orchestras, jazz bands, and solo performances.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/saxo1.png" class="card-img">
+            <h3>Saxophones</h3>
+            <p>Expressive instruments with a smooth and powerful tone, central to jazz, blues, and contemporary music.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/oboes1.png" class="card-img">
+            <h3>Oboes</h3>
+            <p>Distinctive woodwinds with a penetrating, nasal tone, often leading melodies in orchestral and chamber music.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/bassoon1.png" class="card-img">
+            <h3>Bassoons</h3>
+            <p>Large woodwinds with a deep, reedy sound, adding richness and depth to orchestral arrangements.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/trumpet.jpg" class="card-img">
+            <h3>Trumpets</h3>
+            <p>Bright and bold brass instruments, prominent in orchestras, marching bands, and jazz ensembles.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/flugel1.png" class="card-img">
+            <h3>Flugelhorns</h3>
+            <p>Brass instruments with a mellow and warm tone, blending well in jazz and brass bands.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/cornet.jpg" class="card-img">
+            <h3>Cornets</h3>
+            <p>Compact brass instruments with a smooth, lyrical sound, often featured in brass and concert bands.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/french.jpg" class="card-img">
+            <h3>French Horns</h3>
+            <p>Versatile brass instruments with a rich, mellow tone, frequently used in orchestras and film scores.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/trombones.jpg" class="card-img">
+            <h3>Trombones</h3>
+            <p>Brass instruments with a powerful slide mechanism, producing bold, resonant sounds for orchestral, jazz, and marching music.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/alto.jpg" class="card-img">
+            <h3>Alto (Treno) Horns</h3>
+            <p>Middle-range brass instruments with a smooth tone, commonly used in brass bands for harmonic support.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/baritones.jpg" class="card-img">
+            <h3>Baritones</h3>
+            <p>Brass instruments with a rich, mid-low range tone, often used in concert and marching bands for melodic and harmonic support.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/euphoniums.jpg" class="card-img">
+            <h3>Euphoniums</h3>
+            <p>Smooth and lyrical brass instruments similar to baritones but with a warmer, more resonant sound, ideal for solos and ensemble playing.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/tubas.jpg" class="card-img">
+            <h3>Tubas</h3>
+            <p>The largest and lowest-pitched brass instruments, providing deep bass foundations in orchestras, concert bands, and marching ensembles.</p>
+        </a>
+        <a href="" class="card">
+        <img src="images/mellophones.avif" class="card-img">
+            <h3>Mellophones</h3>
+            <p>Brass instruments with a mellow tone, commonly used in marching bands as a substitute for the French horn due to easier playability outdoors.</p>
+        </a>
+    </div>
+</div>
+
+<div class="social-icons">
+        <a href="https://www.facebook.com/jsmn.jve"><img src="images/fb.png" alt=""></a>
+        <a href="https://www.instagram.com/jsmn.jve?igsh=MTZ2M3gyOXhjcWpnaQ=="><img src="images/ig.png" alt=""></a>
+        <a href="https://www.tiktok.com/@absurjdksn?_t=ZS-8yjit3nilXz&_r=1"><img src="images/tiktok.png" alt=""></a>
+    </div>
+
+    <div class="banner-container"> 
+    <p class="website-note">This website is for project purposes only</p>
+
+
+<!-- Beginning of new JavaScript code from ChatGPT -->
+<script>
+  const modal = document.getElementById("imageModal");
+  const modalImg = document.getElementById("modalImage");
+  const modalDesc = document.getElementById("modalDesc");
+  const closeBtn = document.querySelector(".close");
+
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    card.addEventListener("click", function(e) {
+      e.preventDefault();
+      const img = this.querySelector("img");
+      const desc = this.querySelector("p");
+      const title = this.querySelector("h3");
+
+      modalImg.src = img.src;
+      modalDesc.innerHTML = `<h2>${title.innerText}</h2><p>${desc.innerText}</p>`;
+      modal.style.display = "flex";
+    });
+  });
+
+  // Close when clicking the × button
+  closeBtn.addEventListener("click", () => {
+    modal.style.display = "none";
+  });
+
+  // Close when clicking outside modal content
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+</script>
+<!-- ENd of new JavaScript code from ChatGPT -->
+
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const dropdownToggle = document.getElementById('dropdown-toggle');
+
+  menuToggle.addEventListener('change', function () {
+    if (!this.checked) {
+      dropdownToggle.checked = false;
+    }
+  });
+</script>
+
+</body>
+</html>

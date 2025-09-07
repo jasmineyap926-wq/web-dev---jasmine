@@ -1,0 +1,355 @@
+<!DOCTYPE html> 
+<html>
+<head>
+<!-- Beginning Code Added from Chat GPT -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- End Code Added from Chat GPT -->
+
+    <title>Contact</title>
+    <link rel="stylesheet" type="text/css" href="contact.css">
+  <style>
+
+    .menu {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            width: 30px;
+            height: 25px;
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu span {
+            background-color: #333;
+            height: 4px;
+            border-radius: 2px;
+        }
+
+        input[type="checkbox"] {
+            display: none;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 205px;
+            position: fixed;
+            left: -250px;
+            background-color: #222;
+            padding-top: 60px;
+            transition: left 0.2s ease;
+            z-index: 1000;
+            font-family: Georgia, serif;
+            opacity: 0.8;
+        }
+        #menu-toggle:checked ~ .sidebar{
+            left: 0;
+        }
+        .sidebar a,
+        .sidebar label.dropdown-btn {
+            padding: 15px 20px;
+            text-decoration: none;
+            color: white;
+            display: block;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .sidebar a:hover,
+        .sidebar label.dropdown-btn:hover {
+            background-color: #696868;
+        }
+        .sidebar-close {
+            position: absolute;
+            top: 0;
+            margin-left: -7px;
+            width: 100%;
+            height: 785px;
+            display: none;
+            z-index: 999;
+        }
+        #menu-toggle:checked ~ .sidebar-close {
+            display: block;
+        }
+        .dropdown {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s ease;
+        }
+        #dropdown-toggle:checked ~ .dropdown{
+            max-height: 500px;
+        }
+        .dropdown a {
+            font-size: 14px;
+            padding-left: 40px;
+            color: white;
+        }
+        .dropdown a:hover {
+            color: #fffcfc;
+        }
+/*       body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }        
+*/
+
+
+
+
+/* NEW LINE OF CSS CODES */
+/* Title above contact box */
+.contact-title {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    z-index: 200; /* above everything */
+    margin-bottom: 20px;
+}
+
+/* Contact box stays centered */
+.contact-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(34, 34, 34, 0.6);
+    padding: 30px 40px;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    max-width: 500px;
+    width: 90%;
+    z-index: 100;
+}
+
+/* Social icons inside the box */
+.contact-box .social-icons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Smaller icons */
+.contact-box .social-icons img {
+    width: 10px;
+    height: 10px;
+}
+/* LAST LINE OF NEW CODES */
+
+
+
+
+
+        .contact-img{
+           position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        h2{
+            position: absolute;
+            top: 50px; 
+            left: 50%;
+            transform: translateX(-50%);
+            color: white; 
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.7); 
+            z-index: 10;
+            pointer-events: none;
+        }
+        .social-icons {
+    position: absolute;
+    top: 400px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    z-index: 10000;
+
+    
+}
+
+/* Beginning Code Added from Chat GPT */
+
+/*
+body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+*/
+
+/* I Removed the second body {} */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    background: white;
+    position: relative;
+}
+/*
+    .contact-box {
+      background: rgba(34, 34, 34, 0.6);                                     /* transparent dark background*
+      padding: 30px 40px;
+      border-radius: 12px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      max-width: 500px;
+      width: 90%;
+    }
+*/
+
+/* Center the contact box independently */
+    .contact-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(34, 34, 34, 0.6); /* transparent dark background */
+    padding: 30px 40px;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    max-width: 500px;
+    width: 90%;
+    z-index: 100; /* sits above background */
+}
+
+    .contact-box h2 {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .contact-box p {
+      margin-bottom: -5px;
+      margin: 10px 0;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .contact-box a {
+      color: #ffeb3b;
+      text-decoration: none;
+    }
+
+    .contact-box a:hover {
+      text-decoration: underline;
+    }
+/* End Code Added from Chat GPT */
+
+
+
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgb(243, 236, 236);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+
+/* SOCIAL MEDIA ICON CSS */
+
+.social-icons img {
+    margin-top: 40px;
+    width: 20px;
+    height: 20px;
+}
+    </style>
+</head>
+<body>
+
+
+
+<input type="checkbox" id="menu-toggle">
+<label class="menu" for="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+</label>
+
+<nav class="sidebar">
+    <a href="index.html">Home</a>
+    <a href="history.html">History</a>
+    <a href="contact.html">Contact</a>
+
+    <input type="checkbox" id="dropdown-toggle">
+    <label class="dropdown-btn" for="dropdown-toggle" id="instruments">Instruments ▾</label>
+    <div class="dropdown">
+        <a href="pianos.html">Pianos</a>
+        <a href="keyboard.html">Keyboard Instruments</a>
+        <a href="drums.html">Drums</a>
+        <a href="string.html">String Instruments</a>
+        <a href="brass.html">Brass & Woodwinds</a>
+        <a href="guitars.html">Guitars, Basses & Amps</a>
+    </div>
+</nav>
+
+<label for="menu-toggle" class="sidebar-close"></label>
+    
+
+
+<!-- Begin code fr Chat GPT -->
+<!-- Contact Title above the box -->
+<h2 class="contact-title">Contact Information</h2>
+
+    <div class="contact-box">
+
+    <p><strong>Address:</strong><br>
+      Innovative College of Science and Technology Campus,<br>
+      Brgy. Malitbog, Bongabong, 5211
+    </p>
+    <p><strong>Email:</strong><br>
+      <a href="mailto:jasmineyap_04@yahoo.com">jasmineyap_04@yahoo.com</a>
+    </p>
+  </div>
+<!-- End code fr Chat GPT -->
+
+    <!-- beginning of code fr Chat GPT -->
+<!--    <h2>Contact Me</h2>   -->
+    <!-- End of old code -->
+
+  <div class="contact-img" style="background-image: url('images/contact.jpg');"></div>
+
+<!-- Social icons INSIDE the box -->
+    <div class="social-icons">
+        <a href="https://www.facebook.com/jsmn.jve"><img src="images/fb.png" alt="Facebook"></a>
+        <a href="https://www.instagram.com/jsmn.jve?igsh=MTZ2M3gyOXhjcWpnaQ=="><img src="images/ig.png" alt="Instagram"></a>
+        <a href="https://www.tiktok.com/@absurjdksn?_t=ZS-8yjit3nilXz&_r=1"><img src="images/tiktok.png" alt="Tiktok"></a>
+    </div>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const dropdownToggle = document.getElementById('dropdown-toggle');
+
+  menuToggle.addEventListener('change', function () {
+    if (!this.checked) {
+      dropdownToggle.checked = false;
+    }
+  });
+</script>
+
+
+</body>
+</html>
